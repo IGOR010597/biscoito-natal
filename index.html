@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biscoito da Sorte de Natal</title>
+<meta name="claude:search" content="Página de biscoito da sorte com tema de Natal e mais de mil mensagens diferentes. A pessoa toca no biscoito, ele se quebra e revela um bilhete com uma frase natalina diferente a cada vez. Tem neve caindo, cores de pinheiro e dourado, e um botão para quebrar outro biscoito. Feita para ser aberta por aproximação de uma tag NFC na porta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plano: noite de pinheiro + dourado. Uma tela só: céu com neve, biscoito ao centro, bilhete que sai dele. */
+:root{--night:#0b1d18;--night2:#06120f;--pine:#13342b;--gold:#e9c680;--gold2:#f6e3b8;--red:#c0392f;--cream:#fdf6e8;--ink:#2a2118;--shadow:rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(130% 90% at 50% 0%,var(--pine) 0%,var(--night) 45%,var(--night2) 100%);color:var(--gold2);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;min-height:100svh;padding:28px 20px 36px;position:relative}
+h1,h2,p.slip-text{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-6vh;color:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0)}100%{transform:translate3d(var(--dx,20px),108vh,0) rotate(220deg)}}
+</style>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<style>
+.head{position:relative;z-index:1;text-align:center;max-width:30rem;margin-bottom:6px}
+.kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.75;font-weight:600}
+.head h1{font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.1;margin:.5rem 0 .35rem;color:var(--gold2)}
+.head h1 em{font-style:italic;color:var(--gold)}
+.head p{margin:0;font-size:.95rem;line-height:1.5;color:#cfdcd4;opacity:.9}
+.rule{width:64px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+</style>
+<header class="head">
+  <div class="kicker">Feliz Natal</div>
+  <h1>Biscoito da <em>Sorte</em></h1>
+  <p>Escreva o seu nome, quebre o biscoito e receba a sua mensagem. Cada pessoa recebe uma diferente.</p>
+  <div class="rule"></div>
+</header>
+
+<style>
+.stage{position:relative;z-index:1;flex:1;width:100%;max-width:30rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:18px 0}
+.cookie-btn{position:relative;width:min(78vw,300px);aspect-ratio:3/2;display:grid;place-items:center;border-radius:24px;transition:transform .25s ease}
+.cookie-btn:active{transform:scale(.97)}
+.cookie-btn::after{content:"";position:absolute;left:50%;bottom:-6%;width:62%;height:12px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,var(--shadow),transparent 70%)}
+.cookie{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.half{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s ease;transform-origin:50% 60%}
+.idle .cookie{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
+.open .halfR{transform:translate(26%,12%) rotate(26deg)}
+.open .halfL{transform:translate(-26%,12%) rotate(-26deg)}
+.sparkle{opacity:0;transition:opacity .4s ease}
+.open .sparkle{opacity:1}
+.tap{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8;font-weight:600;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:.95}}
+.open-hide{opacity:0;pointer-events:none;transition:opacity .3s ease}
+.tap.open-hide{animation:none}
+.stage.naming .cookie-btn,.stage.naming .tap{display:none}
+.stage:not(.naming) #nameStep{display:none}
+.namecard{width:min(94vw,24rem);text-align:center;background:rgba(253,246,232,.06);border:1px solid rgba(233,198,128,.3);border-radius:18px;padding:26px 22px;backdrop-filter:blur(3px)}
+.namecard h2{font-size:1.3rem;margin:0 0 6px;color:var(--gold2)}
+.namecard p{margin:0 0 18px;font-size:.86rem;line-height:1.5;color:#cfdcd4;opacity:.85}
+.namecard input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(233,198,128,.35);background:rgba(6,18,15,.55);color:var(--gold2);font-size:1.05rem;text-align:center;font-family:'Playfair Display',Georgia,serif;outline:none;transition:border-color .2s}
+.namecard input:focus{border-color:var(--gold)}
+.namecard input::placeholder{color:rgba(233,198,128,.4);font-style:italic}
+.namecard .go{margin-top:14px;width:100%}
+.namecard .skip{margin-top:10px;font-size:.78rem;color:#9fb5aa;text-decoration:underline;text-underline-offset:3px}
+.whoami{font-size:.78rem;color:#9fb5aa;margin-top:-10px}
+.whoami b{color:var(--gold);font-weight:600}
+.whoami button{text-decoration:underline;text-underline-offset:3px;color:#9fb5aa}
+</style>
+<main class="stage naming idle" id="stage">
+  <section class="namecard" id="nameStep">
+    <h2>Quem está aí?</h2>
+    <p>Escreva o seu nome e o biscoito faz a mensagem para você.</p>
+    <form id="nameForm" autocomplete="off">
+      <input id="nameInput" type="text" inputmode="text" maxlength="28" placeholder="seu nome" aria-label="Seu nome">
+      <button class="btn btn-main go" type="submit">Pegar meu biscoito</button>
+    </form>
+    <button class="skip" id="skipName" type="button">prefiro não colocar nome</button>
+  </section>
+  <button class="cookie-btn" id="cookieBtn" aria-label="Quebrar o biscoito da sorte">
+    <svg class="cookie" viewBox="0 0 300 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0c97e"/><stop offset="55%" stop-color="#d9a055"/><stop offset="100%" stop-color="#b87a38"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe6b5" stop-opacity=".9"/><stop offset="100%" stop-color="#ffe6b5" stop-opacity="0"/>
+        </linearGradient>
+        <path id="lobe" d="M150 40 C192 18 256 40 272 96 C287 146 234 182 188 166 C169 159 156 152 150 144 Z"/>
+      </defs>
+      <g class="sparkle" stroke="var(--gold2)" stroke-width="2.5" stroke-linecap="round" opacity="0">
+        <path d="M150 14 v16 M150 170 v14 M44 46 l11 11 M245 46 l-11 11"/>
+      </g>
+      <g class="half halfR"><use href="#lobe" fill="url(#g1)"/><use href="#lobe" fill="url(#g2)"/><path d="M150 44 C158 82 158 110 150 140" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="3" stroke-linecap="round"/></g>
+      <g class="half halfL"><g transform="translate(300,0) scale(-1,1)"><use href="#lobe" fill="url(#g1)"/><use href="#lobe" fill="url(#g2)"/><path d="M150 44 C158 82 158 110 150 140" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="3" stroke-linecap="round"/></g></g>
+      <g transform="translate(150,34)">
+        <path d="M0 6 C-14 -6 -30 -2 -28 8 C-26 16 -10 16 0 6 Z" fill="#1f6b43"/>
+        <path d="M0 6 C14 -6 30 -2 28 8 C26 16 10 16 0 6 Z" fill="#2a8552"/>
+        <circle cx="-4" cy="10" r="4.2" fill="var(--red)"/><circle cx="4" cy="12" r="3.6" fill="#a82f26"/>
+      </g>
+    </svg>
+  </button>
+  <div class="tap" id="tapHint">toque para quebrar</div>
+
+<style>
+.slip{width:min(94vw,27rem);background:linear-gradient(180deg,#fffaf0,var(--cream));color:var(--ink);border-radius:10px;padding:26px 24px 22px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);position:relative;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .5s ease .25s,transform .55s cubic-bezier(.2,.8,.2,1) .25s;pointer-events:none}
+.slip.show{opacity:1;transform:none;pointer-events:auto}
+.slip::before,.slip::after{content:"";position:absolute;left:14px;right:14px;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 7px,transparent 7px 14px);opacity:.5}
+.slip::before{top:11px}.slip::after{bottom:11px}
+.slip .no{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#9a8363;font-weight:600;margin-bottom:12px}
+.slip-text{font-size:clamp(1.12rem,4.6vw,1.4rem);line-height:1.45;margin:0;font-style:italic}
+.slip .sig{margin-top:16px;font-size:.78rem;color:#9a8363;letter-spacing:.04em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;opacity:0;transform:translateY(10px);transition:opacity .4s ease .55s,transform .4s ease .55s;pointer-events:none}
+.actions.show{opacity:1;transform:none;pointer-events:auto}
+.btn{padding:12px 20px;border-radius:999px;font-size:.88rem;font-weight:600;letter-spacing:.02em;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.96)}
+.btn-main{background:var(--gold);color:#3a2a10}
+.btn-main:hover{background:var(--gold2)}
+.btn-ghost{border:1px solid rgba(233,198,128,.45);color:var(--gold2)}
+.btn-ghost:hover{background:rgba(233,198,128,.12)}
+</style>
+  <div class="slip" id="slip" role="status" aria-live="polite">
+    <div class="no" id="slipNo">Mensagem de Natal</div>
+    <p class="slip-text" id="slipText"></p>
+    <div class="sig">Feliz Natal &amp; um ótimo Ano Novo</div>
+  </div>
+  <div class="whoami open-hide" id="whoami" hidden></div>
+  <div class="actions" id="actions">
+    <button class="btn btn-main" id="again">Quebrar outro biscoito</button>
+    <button class="btn btn-ghost" id="copy">Copiar frase</button>
+  </div>
+</main>
+
+<style>
+.foot{position:relative;z-index:1;font-size:.72rem;color:#8fa79c;text-align:center;letter-spacing:.04em}
+</style>
+<footer class="foot"><span id="total">…</span> mensagens diferentes · aproxime na tag sempre que quiser outra 🎄</footer>
+
+<script>
+const FRASES=[
+"Que a paz do Menino Jesus entre nesta casa e fique morando aqui.",
+"Você vai ganhar uma meia de presente. Finja surpresa.",
+"Alguém está pensando em você neste exato momento.",
+"Deus já separou uma bênção com o seu nome para 2027.",
+"Cuidado com o tio do pavê: a piada chega sempre às 23h.",
+"O melhor presente do seu Natal não vai caber em caixa nenhuma.",
+"A primeira luz do Natal não foi a da árvore, foi a da estrela. Siga a sua.",
+"Hoje você vai comer em pé e ainda achar ótimo.",
+"Dezembro guardou uma boa notícia para o seu fim de ano.",
+"Que a sua fé seja sempre maior que o seu cansaço.",
+"No amigo oculto você vai tirar justamente quem você não conhece.",
+"A mesa cheia é o seu maior patrimônio. Aproveite cada lugar ocupado.",
+"Nasceu Jesus e, com Ele, a chance de recomeçar. Use a sua.",
+"A rabanada é a verdadeira estrela da noite. Coma duas.",
+"Um reencontro inesperado vai aquecer o seu Natal.",
+"Que a sua casa seja presépio: simples, cheia e abençoada.",
+"Alguém vai dormir no sofá antes da meia-noite. Pode ser você.",
+"Você vai receber mais abraços do que estava esperando.",
+"Deus ouviu aquela oração que você fez baixinho.",
+"Sorte grande: a sua balança está de férias até janeiro.",
+"A sua generosidade volta para você em dobro antes do Ano Novo.",
+"A graça de Deus chega sem bater na porta. Deixe a sua aberta.",
+"Você vai repetir o peru e dizer que foi só para não desperdiçar.",
+"Alguém vai agradecer hoje por você existir. Deixe acontecer.",
+"Que você tenha fé no Natal e paciência no Ano Novo.",
+"Em 2027 você começa a academia. Em março.",
+"Uma porta que parecia fechada se abre em janeiro.",
+"O maior presente da história veio numa manjedoura. Valorize o simples.",
+"Quem lavar a louça hoje ganha sorte em dobro. Boa sorte!",
+"Você vai rir alto hoje. Pode se preparar.",
+"Que anjos cuidem de todos que estiverem na estrada nesta noite.",
+"O Papai Noel anotou o seu nome na lista dos bons. Por pouco.",
+"Reze pela sua família hoje: essa oração tem força.",
+"O panetone que você não gostou volta no amigo oculto do ano que vem.",
+"Seu 2027 começa mais leve do que 2026 terminou.",
+"Que Deus abençoe esta porta e todos que passarem por ela.",
+"Você vai dizer ‘só uma fatia’ pelo menos três vezes esta noite.",
+"Que o seu Natal seja silencioso onde precisa e barulhento onde é bom.",
+"Toda noite escura termina com uma estrela anunciando coisa boa.",
+"Hoje a dieta é apenas uma sugestão.",
+"Perdoe alguém nesta semana. Isso rende sorte.",
+"Que o amor que veio ao mundo neste dia more no seu peito.",
+"A melhor sobremesa da noite é a última fatia. Garanta a sua.",
+"Prepare o discurso: alguém vai pedir para você falar antes da ceia.",
+"Boas notícias chegam por telefone antes do fim do ano.",
+"Deus escreve certo até nas linhas tortas de 2026. Confie.",
+"A sua foto da ceia vai sair tremida. A lembrança, não.",
+"Um presente simples vai te emocionar mais do que o caro.",
+"Que a sua mesa tenha pão e a sua alma tenha paz.",
+"Você está exatamente onde deveria estar nesta noite.",
+"Não divida o panetone com quem come só as frutas cristalizadas.",
+"Aquilo que você entregou nas mãos de Deus está sendo cuidado.",
+"O seu nome vai ser lembrado em uma oração hoje.",
+"A estrela mais bonita do Natal é a que você acende nos outros.",
+"Cante a música errada com confiança: a noite fica melhor.",
+"O ano que vem te reserva um encontro importante.",
+"Sorte no amor, no trabalho e na hora de cortar o peru.",
+"Nem todo pedido é atendido no prazo. O seu está a caminho.",
+"Que o seu bolso e o seu coração estejam cheios em 2027.",
+"Deixe a louça para depois: hoje a conversa é mais importante.",
+"Você vai começar algo novo em janeiro — e vai dar certo.",
+"Que a saudade de hoje venha sempre acompanhada de gratidão.",
+"A sorte entrou junto com você por esta porta.",
+"Um dinheirinho inesperado aparece antes do Ano Novo.",
+"O abraço que você der hoje vai ficar guardado por muito tempo.",
+"Que nunca falte pão, café e gente boa na sua mesa.",
+"Alguém quer te dizer algo bonito e está sem coragem. Facilite.",
+"Você é o enfeite preferido desta casa.",
+"Que 2027 te traga tudo o que 2026 ensinou você a merecer.",
+"Depois da ceia, olhe o céu. Vale fazer o pedido.",
+"Sorte é ter com quem repetir o Natal no ano que vem.",
+"Receba este Natal com as mãos abertas: vem coisa boa."
+];
+
+// neve
+(function(){
+  const box=document.getElementById('snow'),chars=['❅','❆','•','❄'];
+  for(let i=0;i<34;i++){
+    const f=document.createElement('span');f.className='flake';f.textContent=chars[i%chars.length];
+    f.style.left=Math.random()*100+'vw';
+    f.style.fontSize=(Math.random()*12+7)+'px';
+    f.style.animationDuration=(Math.random()*9+8)+'s';
+    f.style.animationDelay=(-Math.random()*14)+'s';
+    f.style.setProperty('--dx',(Math.random()*90-45)+'px');
+    f.style.opacity=(Math.random()*.45+.25).toFixed(2);
+    box.appendChild(f);
+  }
+})();
+
+/* Peças que se combinam: cada "principal" e cada "remate" é uma frase completa,
+   então qualquer combinação dentro do mesmo estilo continua natural. */
+const PARTES=[
+ {principais:[
+  "Que a paz do Menino Jesus entre nesta casa e fique morando aqui.",
+  "Deus já separou uma bênção com o seu nome para 2027.",
+  "A primeira luz do Natal não foi a da árvore, foi a da estrela.",
+  "Deus ouviu aquela oração que você fez baixinho.",
+  "Nasceu Jesus e, com Ele, a chance de recomeçar.",
+  "Que a sua casa seja presépio: simples, cheia e abençoada.",
+  "A graça de Deus chega sem bater na porta.",
+  "O maior presente da história veio numa manjedoura.",
+  "Que anjos cuidem de todos que estiverem na estrada nesta noite.",
+  "Que Deus abençoe esta porta e todos que passarem por ela.",
+  "Toda noite escura termina com uma estrela anunciando coisa boa.",
+  "Que o amor que veio ao mundo neste dia more no seu peito.",
+  "Deus escreve certo até nas linhas tortas de 2026.",
+  "Que a sua mesa tenha pão e a sua alma tenha paz.",
+  "Aquilo que você entregou nas mãos de Deus está sendo cuidado.",
+  "O seu nome vai ser lembrado em uma oração hoje.",
+  "Que a sua fé seja sempre maior que o seu cansaço.",
+  "O Natal é a prova de que Deus escolhe o simples.",
+  "Existe uma resposta a caminho para o que você vem pedindo.",
+  "Que a esperança nasça de novo nesta casa esta noite.",
+  "Quem agradece pelo pouco acaba cuidando do muito.",
+  "Deus não se atrasa, mesmo quando demora.",
+  "Que a luz desta noite alcance também quem está longe de você.",
+  "A sua oração pela sua família já está sendo ouvida.",
+  "Que o seu coração seja manjedoura: humilde e cheio de amor.",
+  "Nenhum caminho que passa por Deus termina mal."
+ ],remates:[
+  "Amém.","Que assim seja.","Confie.","Deus cuida do resto.","Agradeça hoje.",
+  "Guarde isso no coração.","A fé faz o resto.","Reze e descanse.","Nada aqui é por acaso.",
+  "Vá em paz.","Que a bênção alcance toda a sua casa.","Deixe Deus trabalhar.",
+  "Siga com esperança.","Que a sua família seja guardada."
+ ]},
+ {principais:[
+  "Você vai ganhar uma meia de presente.",
+  "O tio do pavê vai contar a piada por volta das 23h.",
+  "Hoje você vai comer em pé e ainda achar ótimo.",
+  "No amigo oculto você vai tirar justamente quem você não conhece.",
+  "A rabanada é a verdadeira estrela desta noite.",
+  "Alguém vai dormir no sofá antes da meia-noite.",
+  "A sua balança está oficialmente de férias até janeiro.",
+  "Você vai repetir o peru dizendo que foi só para não desperdiçar.",
+  "Em 2027 você começa a academia. Em março.",
+  "Quem lavar a louça hoje ganha sorte em dobro.",
+  "O panetone que você não gostou volta no amigo oculto do ano que vem.",
+  "Você vai dizer \"só uma fatia\" pelo menos três vezes.",
+  "A dieta de hoje é apenas uma sugestão.",
+  "Alguém vai pedir para você falar antes da ceia.",
+  "A sua foto da ceia vai sair tremida.",
+  "Não divida o panetone com quem come só as frutas cristalizadas.",
+  "Você vai cantar a música de Natal errada com total confiança.",
+  "A última fatia da sobremesa tem o seu nome.",
+  "Alguém vai perguntar quanto custou o seu presente.",
+  "O seu Natal vai ter pelo menos uma discussão sobre futebol.",
+  "Você vai esquecer um presente dentro do carro.",
+  "A criança da família vai abrir os presentes dos outros.",
+  "Vai sobrar comida para três dias e você vai comer em dois.",
+  "Alguém vai tirar uma foto sua de boca cheia.",
+  "O seu celular vai ficar sem bateria na hora do brinde.",
+  "Você vai jurar que no ano que vem compra os presentes em novembro."
+ ],remates:[
+  "Pode anotar.","Depois não diga que o biscoito não avisou.","Boa sorte com isso.",
+  "Finja que foi sem querer.","Não é culpa sua.","E vale a pena.","Ninguém precisa saber.",
+  "Já estava na hora.","Amanhã você resolve.","Mas pode repetir.","Faça isso com orgulho.",
+  "O biscoito aprova.","E está tudo bem.","Dezembro perdoa tudo."
+ ]},
+ {principais:[
+  "Alguém está pensando em você neste exato momento.",
+  "O melhor presente do seu Natal não vai caber em caixa nenhuma.",
+  "Dezembro guardou uma boa notícia para o seu fim de ano.",
+  "A mesa cheia é o seu maior patrimônio.",
+  "Um reencontro inesperado vai aquecer o seu Natal.",
+  "Você vai receber mais abraços do que estava esperando.",
+  "A sua generosidade volta para você em dobro antes do Ano Novo.",
+  "Alguém vai agradecer hoje por você existir.",
+  "Uma porta que parecia fechada se abre em janeiro.",
+  "Você vai rir alto hoje.",
+  "O seu 2027 começa mais leve do que 2026 terminou.",
+  "Boas notícias chegam por telefone antes do fim do ano.",
+  "Um presente simples vai te emocionar mais do que o caro.",
+  "Você está exatamente onde deveria estar nesta noite.",
+  "A estrela mais bonita do Natal é a que você acende nos outros.",
+  "O ano que vem te reserva um encontro importante.",
+  "Um dinheirinho inesperado aparece antes do Ano Novo.",
+  "O abraço que você der hoje vai ficar guardado por muito tempo.",
+  "Alguém quer te dizer algo bonito e está sem coragem.",
+  "Você é o enfeite preferido desta casa.",
+  "A sorte entrou junto com você por esta porta.",
+  "Você vai começar algo novo em janeiro e vai dar certo.",
+  "A sua casa vai cheirar a Natal por muitos anos ainda.",
+  "Que nunca falte pão, café e gente boa na sua mesa.",
+  "Alguém vai lembrar de um detalhe seu que você já tinha esquecido.",
+  "O que você plantou em 2026 dá fruto em 2027."
+ ],remates:[
+  "Guarde este momento.","Aproveite.","Isso é sorte.","Deixe acontecer.","Não deixe passar.",
+  "Que bom que você está aqui.","Feliz Natal!","E o ano que vem continua.",
+  "Abrace quem está do seu lado.","Isso vale mais que presente.","Agradeça por isso.",
+  "Fique com essa certeza.","Diga isso a alguém hoje.","Sorria."
+ ]}
+];
+const TODAS=FRASES.slice();
+PARTES.forEach(c=>c.principais.forEach(p=>c.remates.forEach(r=>TODAS.push(p+" "+r))));
+const UNICAS=[...new Set(TODAS)];TODAS.length=0;TODAS.push(...UNICAS);
+
+const KEY='natal-biscoito-vistas';
+function vistas(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function salva(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-40)))}catch(e){}}
+function sorteia(){
+  const v=vistas();
+  let pool=TODAS.map((_,i)=>i).filter(i=>!v.includes(i));
+  if(!pool.length)pool=TODAS.map((_,i)=>i);
+  const i=pool[Math.floor(Math.random()*pool.length)];
+  salva(v.concat(i));
+  return i;
+}
+
+const stage=document.getElementById('stage'),slip=document.getElementById('slip'),slipText=document.getElementById('slipText'),
+      slipNo=document.getElementById('slipNo'),actions=document.getElementById('actions'),hint=document.getElementById('tapHint'),
+      btn=document.getElementById('cookieBtn'),copyBtn=document.getElementById('copy'),
+      nameStep=document.getElementById('nameStep'),nameForm=document.getElementById('nameForm'),
+      nameInput=document.getElementById('nameInput'),whoami=document.getElementById('whoami');
+let aberto=false,nome='';
+
+const KEYN='natal-biscoito-nome';
+const MANTEM=['Deus','Jesus','Natal','Papai','Noel','Amem','Amém'];
+const CONECT=['de','da','do','das','dos','e','di','du'];
+const TITULOS=['tia','tio','vo','vó','vô','dona','dna','seu','dr','dra','sr','sra','padre','pastor','mae','mãe','pai','prima','primo','mana','mano','irma','irmã','irmao','irmão','madrinha','padrinho'];
+function capitaliza(w){
+  return w.split('-').map(x=>x?x.charAt(0).toLocaleUpperCase('pt-BR')+x.slice(1).toLocaleLowerCase('pt-BR'):x).join('-');
+}
+function limpaNome(v){
+  v=(v||'').replace(/[^\p{L}\p{M}\s'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,28);
+  return v.split(' ').map(w=>CONECT.includes(w.toLocaleLowerCase('pt-BR'))?w.toLocaleLowerCase('pt-BR'):capitaliza(w)).join(' ');
+}
+function comNome(frase,n){
+  if(!n)return frase;
+  const partes=n.split(' ');
+  let prim=partes[0];
+  if(partes[1]&&TITULOS.includes(prim.toLocaleLowerCase('pt-BR')))prim=prim+' '+partes[1];
+  const m=frase.match(/^(\S+)([\s\S]*)$/);
+  if(!m)return prim+', '+frase;
+  const palavra=m[1],nu=palavra.replace(/[^\p{L}\p{M}]/gu,'');
+  const inicio=MANTEM.includes(nu)?palavra:palavra.charAt(0).toLocaleLowerCase('pt-BR')+palavra.slice(1);
+  return prim+', '+inicio+m[2];
+}
+function mostraQuem(){
+  if(!nome){whoami.hidden=true;return}
+  whoami.hidden=false;
+  whoami.innerHTML='para <b></b> · <button type="button" id="trocar">trocar nome</button>';
+  whoami.querySelector('b').textContent=nome;
+  whoami.querySelector('#trocar').addEventListener('click',pedirNome);
+}
+function pedirNome(){
+  fechar();
+  stage.classList.add('naming');
+  whoami.hidden=true;
+  nameInput.value=nome;
+  setTimeout(()=>{try{nameInput.focus()}catch(e){}},80);
+}
+function defineNome(v){
+  nome=limpaNome(v);
+  try{nome?localStorage.setItem(KEYN,nome):localStorage.removeItem(KEYN)}catch(e){}
+  stage.classList.remove('naming');
+  mostraQuem();
+}
+nameForm.addEventListener('submit',e=>{e.preventDefault();defineNome(nameInput.value)});
+document.getElementById('skipName').addEventListener('click',()=>defineNome(''));
+try{const g=localStorage.getItem(KEYN);if(g){nameInput.value=g}}catch(e){}
+document.getElementById('total').textContent=TODAS.length.toLocaleString('pt-BR');
+
+function abrir(){
+  if(aberto)return;aberto=true;
+  const i=sorteia();
+  slipText.textContent=comNome(TODAS[i],nome);
+  slipNo.textContent=(nome?'Para '+nome+' · ':'Mensagem ')+'n° '+String(i+1).padStart(4,'0');
+  stage.classList.remove('idle');stage.classList.add('open');
+  hint.classList.add('open-hide');
+  if(nome){whoami.classList.remove('open-hide')}
+  slip.classList.add('show');actions.classList.add('show');
+  copyBtn.textContent='Copiar frase';
+  setTimeout(()=>{try{slip.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},700);
+}
+function fechar(){
+  aberto=false;
+  stage.classList.remove('open');
+  slip.classList.remove('show');actions.classList.remove('show');whoami.classList.add('open-hide');
+  setTimeout(()=>{stage.classList.add('idle');hint.classList.remove('open-hide')},420);
+}
+btn.addEventListener('click',abrir);
+document.getElementById('again').addEventListener('click',()=>{fechar();setTimeout(abrir,760)});
+copyBtn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(slipText.textContent+' 🎄');copyBtn.textContent='Copiado!';}
+  catch(e){copyBtn.textContent='Não deu para copiar';}
+  setTimeout(()=>copyBtn.textContent='Copiar frase',1800);
+});
+</script>
+</body>
+</html>
