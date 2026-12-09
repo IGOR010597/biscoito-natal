@@ -55,6 +55,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .open .halfL{transform:translate(-26%,12%) rotate(-26deg)}
 .sparkle{opacity:0;transition:opacity .4s ease}
 .open .sparkle{opacity:1}
+.paper{transition:opacity .3s ease .25s}
+.open .paper{opacity:0}
 .tap{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8;font-weight:600;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:.95}}
 .open-hide{opacity:0;pointer-events:none;transition:opacity .3s ease}
@@ -87,22 +89,31 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <svg class="cookie" viewBox="0 0 300 200" aria-hidden="true">
       <defs>
         <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f0c97e"/><stop offset="55%" stop-color="#d9a055"/><stop offset="100%" stop-color="#b87a38"/>
+          <stop offset="0" stop-color="#f5d79b"/><stop offset="45%" stop-color="#e0aa60"/><stop offset="100%" stop-color="#b57637"/>
         </linearGradient>
         <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffe6b5" stop-opacity=".9"/><stop offset="100%" stop-color="#ffe6b5" stop-opacity="0"/>
+          <stop offset="0" stop-color="#fff2d2" stop-opacity=".8"/><stop offset="62%" stop-color="#fff2d2" stop-opacity="0"/>
         </linearGradient>
-        <path id="lobe" d="M150 40 C192 18 256 40 272 96 C287 146 234 182 188 166 C169 159 156 152 150 144 Z"/>
+        <path id="lobe" d="M150 180 C198 177 238 152 248 114 C257 80 238 56 212 60 C186 64 166 86 150 110 Z"/>>
       </defs>
       <g class="sparkle" stroke="var(--gold2)" stroke-width="2.5" stroke-linecap="round" opacity="0">
-        <path d="M150 14 v16 M150 170 v14 M44 46 l11 11 M245 46 l-11 11"/>
+        <path d="M150 20 v14 M150 186 v12 M48 54 l11 11 M241 54 l-11 11"/>
       </g>
-      <g class="half halfR"><use href="#lobe" fill="url(#g1)"/><use href="#lobe" fill="url(#g2)"/><path d="M150 44 C158 82 158 110 150 140" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="3" stroke-linecap="round"/></g>
-      <g class="half halfL"><g transform="translate(300,0) scale(-1,1)"><use href="#lobe" fill="url(#g1)"/><use href="#lobe" fill="url(#g2)"/><path d="M150 44 C158 82 158 110 150 140" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="3" stroke-linecap="round"/></g></g>
-      <g transform="translate(150,34)">
-        <path d="M0 6 C-14 -6 -30 -2 -28 8 C-26 16 -10 16 0 6 Z" fill="#1f6b43"/>
-        <path d="M0 6 C14 -6 30 -2 28 8 C26 16 10 16 0 6 Z" fill="#2a8552"/>
-        <circle cx="-4" cy="10" r="4.2" fill="var(--red)"/><circle cx="4" cy="12" r="3.6" fill="#a82f26"/>
+      <g class="paper"><rect x="116" y="122" width="68" height="28" rx="4" fill="#fdf6e8" transform="rotate(-7 150 141)"/></g>
+      <g class="half halfR">
+        <use href="#lobe" fill="url(#g1)"/><use href="#lobe" fill="url(#g2)"/>
+        <path d="M150 114 C153 134 153 158 150 178" fill="none" stroke="rgba(118,68,20,.22)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M176 92 C196 70 212 64 226 66" fill="none" stroke="rgba(255,240,205,.35)" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="half halfL"><g transform="translate(300,0) scale(-1,1)">
+        <use href="#lobe" fill="url(#g1)"/><use href="#lobe" fill="url(#g2)"/>
+        <path d="M150 114 C153 134 153 158 150 178" fill="none" stroke="rgba(118,68,20,.22)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M176 92 C196 70 212 64 226 66" fill="none" stroke="rgba(255,240,205,.35)" stroke-width="4" stroke-linecap="round"/>
+      </g></g>
+      <g class="paper" transform="translate(150,96)">
+        <path d="M0 6 C-13 -5 -28 -1 -26 8 C-24 15 -9 15 0 6 Z" fill="#1f6b43"/>
+        <path d="M0 6 C13 -5 28 -1 26 8 C24 15 9 15 0 6 Z" fill="#2a8552"/>
+        <circle cx="-4" cy="9" r="4" fill="var(--red)"/><circle cx="4" cy="11" r="3.4" fill="#a82f26"/>
       </g>
     </svg>
   </button>
