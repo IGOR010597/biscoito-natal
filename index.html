@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biscoito da Sorte de Natal</title>
-<meta name="claude:search" content="Página de biscoito da sorte com tema de Natal e mais de mil mensagens diferentes. A pessoa toca no biscoito, ele se quebra e revela um bilhete com uma frase natalina diferente a cada vez. Tem neve caindo, cores de pinheiro e dourado, e um botão para quebrar outro biscoito. Feita para ser aberta por aproximação de uma tag NFC na porta.">
+<meta name="claude:search" content="Página de biscoito da sorte numa noite de Natal azul, com neve, pinheiros e mais de mil mensagens diferentes. A pessoa toca no biscoito, ele se quebra e revela um bilhete com uma frase natalina diferente a cada vez. Tem neve caindo, cores de pinheiro e dourado, e um botão para quebrar outro biscoito. Feita para ser aberta por aproximação de uma tag NFC na porta.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Plano: noite de pinheiro + dourado. Uma tela só: céu com neve, biscoito ao centro, bilhete que sai dele. */
-:root{--night:#0b1d18;--night2:#06120f;--pine:#13342b;--gold:#e9c680;--gold2:#f6e3b8;--red:#c0392f;--cream:#fdf6e8;--ink:#2a2118;--shadow:rgba(0,0,0,.45)}
+:root{--night:#0a2340;--night2:#123b63;--pine:#1d5c92;--gold:#f3c969;--gold2:#ffffff;--ice:#dbe9f6;--orange:#f08a1d;--red:#c0392f;--cream:#fdf6e8;--ink:#2a2118;--shadow:rgba(0,0,0,.45)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:radial-gradient(130% 90% at 50% 0%,var(--pine) 0%,var(--night) 45%,var(--night2) 100%);color:var(--gold2);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;min-height:100svh;padding:28px 20px 36px;position:relative}
+body{background:linear-gradient(180deg,#0a2340 0%,#123b63 34%,#1d5c92 62%,#3f87bf 86%,#76aed9 100%) fixed;color:var(--gold2);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;min-height:100svh;padding:28px 20px 36px;position:relative}
 h1,h2,p.slip-text{font-family:'Playfair Display',Georgia,serif;font-weight:500}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,11 +28,30 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <div class="snow" id="snow" aria-hidden="true"></div>
 
 <style>
-.head{position:relative;z-index:1;text-align:center;max-width:30rem;margin-bottom:6px}
+.scene{position:fixed;left:0;right:0;bottom:0;height:22vh;min-height:120px;max-height:210px;pointer-events:none;z-index:0}
+.scene svg{width:100%;height:100%;display:block}
+</style>
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 794 210" preserveAspectRatio="none">
+    <g fill="#0f3d2b">
+      <path d="M86 170 L52 170 L69 136 Z M92 146 L46 146 L69 102 Z M98 124 L40 124 L69 70 Z"/>
+      <path d="M160 174 L130 174 L145 146 Z M166 154 L124 154 L145 116 Z"/>
+      <path d="M712 172 L676 172 L694 136 Z M718 148 L670 148 L694 102 Z M724 126 L664 126 L694 72 Z"/>
+      <path d="M636 174 L604 174 L620 144 Z M642 152 L598 152 L620 112 Z"/>
+      <path d="M392 176 L360 176 L376 146 Z M398 154 L354 154 L376 114 Z"/>
+    </g>
+    <path d="M0 170 C120 146 190 184 318 166 C446 148 520 182 650 162 C716 152 762 166 794 158 L794 210 L0 210 Z" fill="#ffffff" opacity=".9"/>
+    <path d="M0 188 C140 170 230 200 360 184 C500 168 580 196 700 180 C748 174 772 184 794 180 L794 210 L0 210 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+
+<style>
+.head{position:relative;z-index:2;text-align:center;max-width:30rem;margin-bottom:6px}
 .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.75;font-weight:600}
 .head h1{font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.1;margin:.5rem 0 .35rem;color:var(--gold2)}
 .head h1 em{font-style:italic;color:var(--gold)}
-.head p{margin:0;font-size:.95rem;line-height:1.5;color:#cfdcd4;opacity:.9}
+.head p{margin:0;font-size:.95rem;line-height:1.5;color:var(--ice);opacity:.9}
 .rule{width:64px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 </style>
 <header class="head">
@@ -43,7 +62,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </header>
 
 <style>
-.stage{position:relative;z-index:1;flex:1;width:100%;max-width:30rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:18px 0}
+.stage{position:relative;z-index:2;flex:1;width:100%;max-width:30rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:18px 0}
 .cookie-btn{position:relative;width:min(78vw,300px);aspect-ratio:3/2;display:grid;place-items:center;border-radius:24px;transition:transform .25s ease}
 .cookie-btn:active{transform:scale(.97)}
 .cookie-btn::after{content:"";position:absolute;left:50%;bottom:-6%;width:62%;height:12px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,var(--shadow),transparent 70%)}
@@ -63,17 +82,17 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .tap.open-hide{animation:none}
 .stage.naming .cookie-btn,.stage.naming .tap{display:none}
 .stage:not(.naming) #nameStep{display:none}
-.namecard{width:min(94vw,24rem);text-align:center;background:rgba(253,246,232,.06);border:1px solid rgba(233,198,128,.3);border-radius:18px;padding:26px 22px;backdrop-filter:blur(3px)}
+.namecard{width:min(94vw,24rem);text-align:center;background:rgba(253,246,232,.06);border:1px solid rgba(243,201,105,.3);border-radius:18px;padding:26px 22px;backdrop-filter:blur(3px)}
 .namecard h2{font-size:1.3rem;margin:0 0 6px;color:var(--gold2)}
-.namecard p{margin:0 0 18px;font-size:.86rem;line-height:1.5;color:#cfdcd4;opacity:.85}
-.namecard input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(233,198,128,.35);background:rgba(6,18,15,.55);color:var(--gold2);font-size:1.05rem;text-align:center;font-family:'Playfair Display',Georgia,serif;outline:none;transition:border-color .2s}
+.namecard p{margin:0 0 18px;font-size:.86rem;line-height:1.5;color:var(--ice);opacity:.85}
+.namecard input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(243,201,105,.35);background:rgba(8,28,50,.5);color:var(--gold2);font-size:1.05rem;text-align:center;font-family:'Playfair Display',Georgia,serif;outline:none;transition:border-color .2s}
 .namecard input:focus{border-color:var(--gold)}
-.namecard input::placeholder{color:rgba(233,198,128,.4);font-style:italic}
+.namecard input::placeholder{color:rgba(243,201,105,.4);font-style:italic}
 .namecard .go{margin-top:14px;width:100%}
-.namecard .skip{margin-top:10px;font-size:.78rem;color:#9fb5aa;text-decoration:underline;text-underline-offset:3px}
-.whoami{font-size:.78rem;color:#9fb5aa;margin-top:-10px}
+.namecard .skip{margin-top:10px;font-size:.78rem;color:#bcd6ef;text-decoration:underline;text-underline-offset:3px}
+.whoami{font-size:.78rem;color:#bcd6ef;margin-top:-10px}
 .whoami b{color:var(--gold);font-weight:600}
-.whoami button{text-decoration:underline;text-underline-offset:3px;color:#9fb5aa}
+.whoami button{text-decoration:underline;text-underline-offset:3px;color:#bcd6ef}
 </style>
 <main class="stage naming idle" id="stage">
   <section class="namecard" id="nameStep">
@@ -99,7 +118,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       <g class="sparkle" stroke="var(--gold2)" stroke-width="2.5" stroke-linecap="round" opacity="0">
         <path d="M150 20 v14 M150 186 v12 M48 54 l11 11 M241 54 l-11 11"/>
       </g>
-      <g class="paper"><rect x="116" y="122" width="68" height="28" rx="4" fill="#fdf6e8" transform="rotate(-7 150 141)"/></g>
+      <g class="paper"><rect x="116" y="112" width="68" height="28" rx="4" fill="#fdf6e8" transform="rotate(-7 150 126)"/></g>
       <g class="half halfR">
         <use href="#lobe" fill="url(#g1)"/><use href="#lobe" fill="url(#g2)"/>
         <path d="M150 114 C153 134 153 158 150 178" fill="none" stroke="rgba(118,68,20,.22)" stroke-width="2.5" stroke-linecap="round"/>
@@ -110,10 +129,19 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
         <path d="M150 114 C153 134 153 158 150 178" fill="none" stroke="rgba(118,68,20,.22)" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M176 92 C196 70 212 64 226 66" fill="none" stroke="rgba(255,240,205,.35)" stroke-width="4" stroke-linecap="round"/>
       </g></g>
-      <g class="paper" transform="translate(150,96)">
-        <path d="M0 6 C-13 -5 -28 -1 -26 8 C-24 15 -9 15 0 6 Z" fill="#1f6b43"/>
-        <path d="M0 6 C13 -5 28 -1 26 8 C24 15 9 15 0 6 Z" fill="#2a8552"/>
-        <circle cx="-4" cy="9" r="4" fill="var(--red)"/><circle cx="4" cy="11" r="3.4" fill="#a82f26"/>
+      <g class="paper">
+        <path d="M110 72 C110 36 190 36 190 72 Z" fill="#f08a1d"/>
+        <path d="M70 73 C70 64 230 64 230 73 C230 82 70 82 70 73 Z" fill="#d9761a"/>
+        <path d="M150 40 V70" stroke="#d9761a" stroke-width="3"/>
+        <clipPath id="scarf"><path d="M114 100 C134 116 166 116 186 100 L186 120 C166 136 134 136 114 120 Z M160 126 l18 5 -7 30 -18 -5 Z"/></clipPath>
+        <path d="M114 100 C134 116 166 116 186 100 L186 120 C166 136 134 136 114 120 Z" fill="#1b5a9c"/>
+        <path d="M160 126 l18 5 -7 30 -18 -5 Z" fill="#17528c"/>
+        <g clip-path="url(#scarf)" fill="#ffffff" opacity=".85">
+          <rect x="122" y="88" width="9" height="56" transform="rotate(-16 126 116)"/>
+          <rect x="148" y="90" width="9" height="56" transform="rotate(-4 152 116)"/>
+          <rect x="155" y="132" width="20" height="8" transform="rotate(16 165 136)"/>
+          <rect x="151" y="146" width="20" height="8" transform="rotate(16 161 150)"/>
+        </g>
       </g>
     </svg>
   </button>
@@ -131,10 +159,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .actions.show{opacity:1;transform:none;pointer-events:auto}
 .btn{padding:12px 20px;border-radius:999px;font-size:.88rem;font-weight:600;letter-spacing:.02em;transition:background .2s,transform .15s}
 .btn:active{transform:scale(.96)}
-.btn-main{background:var(--gold);color:#3a2a10}
-.btn-main:hover{background:var(--gold2)}
-.btn-ghost{border:1px solid rgba(233,198,128,.45);color:var(--gold2)}
-.btn-ghost:hover{background:rgba(233,198,128,.12)}
+.btn-main{background:var(--orange);color:#2a1705}
+.btn-main:hover{background:#ffa33a}
+.btn-ghost{border:1px solid rgba(243,201,105,.45);color:var(--gold2)}
+.btn-ghost:hover{background:rgba(243,201,105,.12)}
 </style>
   <div class="slip" id="slip" role="status" aria-live="polite">
     <div class="no" id="slipNo">Mensagem de Natal</div>
@@ -149,7 +177,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </main>
 
 <style>
-.foot{position:relative;z-index:1;font-size:.72rem;color:#8fa79c;text-align:center;letter-spacing:.04em}
+.foot{position:relative;z-index:2;font-size:.72rem;color:#cfe3f5;text-align:center;letter-spacing:.04em}
 </style>
 <footer class="foot"><span id="total">…</span> mensagens diferentes · aproxime na tag sempre que quiser outra 🎄</footer>
 
